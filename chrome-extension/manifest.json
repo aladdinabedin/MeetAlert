@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "MeetAlert AI",
+  "version": "1.0.0",
+  "description": "Real-time drowsiness detection and alert system for online learning platforms.",
+
+  "permissions": ["storage", "notifications"],
+  "host_permissions": ["https://meet.google.com/*"],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["webcam.js", "detector.js", "metrics.js", "scoring.js", "alerts.js", "session.js", "content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["libs/mediapipe/*", "libs/mediapipe/wasm/*", "models/*"],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}
